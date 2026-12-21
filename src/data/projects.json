@@ -6,9 +6,9 @@
         "tagline": "zero-trust mcp security gateway & firewall",
         "description": "Single pure-Go (CGO_ENABLED=0) security gateway mediating local stdio and remote Streamable HTTP MCP servers behind one hardened endpoint. Compiles verified blast-radius tiers, pins tool schemas against rug-pulls, isolates subprocesses with Linux kernel sandboxing, blocks prompt-injection and exfiltration flows, and writes Ed25519 hash-chained audit logs.",
         "highlights": [
-            "7-stage onion pipeline with adversarial blast-radius tiering, RFC 8785 JCS/HMAC TOFU pins, 2-pass multi-encoding argument unwrapping (path, SSRF, SQL, shell), Winnowing + Salami taint IFC, and monotonic Lethal Trifecta session FSM",
-            "Pure-Go in-process Model2Vec (potion-base-8M) prompt-injection & Asymmetric MaxSim detector (zero CGO/ONNX), Aho-Corasick DLP, AES-256-GCM vault, OAuth 2.1 broker, and TOTP-gated HITL approvals",
-            "Bubblewrap + seccomp-bpf + Landlock + allowlisted UDS egress proxy sandboxing, Ed25519 hash-chained JSONL audit log, 17-command CLI, and embedded dual-mode React 19 loopback Web UI"
+            "7-stage onion pipeline (72 µs/op) with adversarial blast-radius tiering, RFC 8785 JCS/HMAC TOFU pins, 2-pass multi-encoding argument unwrapping (39/40 blocked, 0% FP), Winnowing + Salami taint IFC (7/8, 0% FP), and monotonic Lethal Trifecta session FSM",
+            "Pure-Go Model2Vec (potion-base-8M) prompt-injection & Asymmetric MaxSim engine (deepset AUROC 0.79, 98.1% precision / 0.3% FPR @0.70; MCPTox discovery guard), Aho-Corasick DLP (16/17, 0% FP), AES-256-GCM vault, OAuth 2.1 broker, and TOTP-gated HITL approvals",
+            "Bubblewrap + seccomp-bpf + Landlock + UDS egress proxy sandboxing (9/9 probes, 14/14 real filesystem MCP tools), 3,138 req/s 5k soak (+1.69 MiB RSS), Ed25519 audit log, 17-command CLI, and React 19 loopback UI (6/6 probes)"
         ],
         "tags": [
             "MCP Security",

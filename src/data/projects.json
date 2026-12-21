@@ -1,5 +1,40 @@
 [
     {
+        "id": "outpost",
+        "title": "Outpost",
+        "name": "OUTPOST",
+        "tagline": "zero-trust mcp security gateway & firewall",
+        "description": "Single pure-Go (CGO_ENABLED=0) security gateway mediating local stdio and remote Streamable HTTP MCP servers behind one hardened endpoint. Compiles verified blast-radius tiers, pins tool schemas against rug-pulls, isolates subprocesses with Linux kernel sandboxing, blocks prompt-injection and exfiltration flows, and writes Ed25519 hash-chained audit logs.",
+        "highlights": [
+            "7-stage onion pipeline with adversarial blast-radius tiering, RFC 8785 JCS/HMAC TOFU pins, 2-pass multi-encoding argument unwrapping (path, SSRF, SQL, shell), Winnowing + Salami taint IFC, and monotonic Lethal Trifecta session FSM",
+            "Pure-Go in-process Model2Vec (potion-base-8M) prompt-injection & Asymmetric MaxSim detector (zero CGO/ONNX), Aho-Corasick DLP, AES-256-GCM vault, OAuth 2.1 broker, and TOTP-gated HITL approvals",
+            "Bubblewrap + seccomp-bpf + Landlock + allowlisted UDS egress proxy sandboxing, Ed25519 hash-chained JSONL audit log, 17-command CLI, and embedded dual-mode React 19 loopback Web UI"
+        ],
+        "tags": [
+            "MCP Security",
+            "Zero-Trust",
+            "AI Security"
+        ],
+        "stack": [
+            "go",
+            "react",
+            "bubblewrap",
+            "seccomp-bpf",
+            "landlock"
+        ],
+        "category": "sec",
+        "tier": "featured",
+        "version": "v2.2.0",
+        "year": "2026",
+        "status": "Active",
+        "image": "",
+        "link": "https://outpost.dearanayji.rocks",
+        "links": {
+            "wiki": "https://outpost.dearanayji.rocks",
+            "github": "https://github.com/ADPer0705/outpost"
+        }
+    },
+    {
         "id": "verity",
         "title": "Verity",
         "name": "VERITY",

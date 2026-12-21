@@ -168,6 +168,20 @@ CGPA (CPI): 8.66 / 10.0\par
 \section{Projects}
 % TODO: replace each project's "2026" with a month range (e.g. "Feb 2026 -- Apr 2026") so the dates show sustained effort.
 
+\cvproject{Outpost -- Zero-Trust MCP Security Gateway}%
+  {\href{https://github.com/ADPer0705/outpost}{github.com/ADPer0705/outpost}\sep\href{https://outpost.dearanayji.rocks}{outpost.dearanayji.rocks}}%
+  {2026}
+\begin{itemize}
+  \item Built a single pure-Go (\texttt{CGO\_ENABLED=0}) zero-trust Model Context Protocol (MCP) security gateway that consolidates local \texttt{stdio} and remote Streamable HTTP upstream MCP servers behind one hardened \texttt{POST /mcp} endpoint, combining constant-time SHA-256 bearer authentication, DNS-rebinding \texttt{Host}/\texttt{Origin} validation, strict scalar JSON-RPC 2.0 parsing, client-bound sessions, and per-client rate limits with a 17-command CLI and an embedded React 19 loopback Web UI (39 API routes, single-use bootstrap token exchange, \texttt{HttpOnly}/\texttt{SameSite=Strict} cookies, CSRF protection, and strict CSP).
+  \item Implemented discovery sanitization and an adversarial schema compiler that strips hidden Unicode Tags (\texttt{U+E0000}--\texttt{U+E007F}), bidi controls, zero-width characters, and ANSI escapes, assigns verified blast-radius tiers (\texttt{TIER\_0\_READ} to \texttt{TIER\_3\_DESTRUCTIVE}) and \texttt{ExfilSink} flags regardless of untrusted server annotations, and quarantines tool-definition rug-pulls using RFC 8785 JSON Canonicalization Scheme (JCS) digests with HMAC-SHA256 Trust-on-First-Use (TOFU) pins.
+  \item Engineered a 7-stage pre/post security pipeline enforcing deny-by-default glob policies with \texttt{max\_tier} caps, per-tool token buckets, canonical-argument loop breakers, write idempotency caching, and a 2-pass recursive argument unwrapper (fullwidth, URL, HTML, Base64, Hex, nested JSON) that blocks symlink-escaping path traversal, Server-Side Request Forgery (SSRF), read-only SQL writes via a custom SQL lexer, and shell command injection.
+  \item Built an in-process, pure-Go prompt-injection and semantic embedding engine (custom SafeTensors loader and WordPiece tokenizer for Model2Vec \texttt{potion-base-8M} with zero CGO or ONNX dependencies) pairing hidden-surface heuristics with contrastive cosine scoring, integrated with Winnowing shingle taint tracking, incremental 64\,KiB Salami buffers, Asymmetric MaxSim clause matching, and a monotonic Lethal Trifecta session risk state machine (\texttt{CLEAN}, \texttt{ELEVATED}, \texttt{QUARANTINE}) for cross-turn Information Flow Control (IFC).
+  \item Implemented outbound and high-confidence request-side Data Loss Prevention (DLP) using an Aho-Corasick vault secret matcher (across plaintext, Base64, URL, and hex encodings), 9 credential regex rules (PEM, AWS, GitHub, Slack, Google, JWT, API keys), Base64 leaf scrubbing, Shannon entropy detection, and response size caps, alongside an AES-256-GCM secrets vault (HKDF-SHA256 subkeys, \texttt{flock} atomic writes) and an OAuth 2.1 broker supporting RFC 8707 audience-bound \texttt{client\_credentials} and \texttt{token\_exchange} grants with optional mTLS.
+  \item Isolated local \texttt{stdio} MCP subprocesses on Linux via Bubblewrap namespaces (\texttt{-{}-cap-drop ALL}), classic \texttt{seccomp-bpf} syscall filtering (blocking 20 high-risk syscalls, \texttt{AF\_PACKET}, and x32 ABI), Landlock ABI v1--v3 VFS confinement, \texttt{RLIMIT\_CORE=0}/memory/file-descriptor limits, and Unix-socket allowlisted egress proxies backed by a DNS-pinning anti-SSRF dialer, while passing secrets solely through \texttt{exec.Cmd.Env} to prevent \texttt{/proc/<pid>/cmdline} leakage and rejecting unsolicited server-initiated RPCs.
+  \item Developed a yield-and-resume Human-in-the-Loop (HITL) approval gate with DLP-scrubbed payloads and replay-protected RFC 6238 Time-based One-Time Password (TOTP) verification for destructive calls, a tamper-evident Ed25519 hash-chained JSONL audit log with offline verification and live NDJSON streaming, a \texttt{SO\_PEERCRED}-authenticated Unix control plane (\texttt{admin.sock}) with dual live/offline operations, and a 10-check static preflight auditor (\texttt{outpost doctor}) enforcing strict boot safety.
+\end{itemize}
+\cvstack{Go, TypeScript, React, Bubblewrap, seccomp-bpf, Landlock, Model2Vec, OAuth 2.1, Ed25519, AES-256-GCM}
+
 \cvproject{Verity -- Multi-Detector Deepfake Forensics}%
   {\href{https://github.com/ADPer0705/verity}{github.com/ADPer0705/verity}\sep\href{https://verity.dearanayji.rocks}{verity.dearanayji.rocks}}%
   {2026}
@@ -236,14 +250,14 @@ CGPA (CPI): 8.66 / 10.0\par
 
 %------------------------------------------------------------------------
 \section{Technical Skills}
-\cvskill{Languages}{Python, Rust, Kotlin, C, C++, TypeScript, JavaScript, Bash, SQL}
-\cvskill{AI \& Machine Learning}{PyTorch, ONNX Runtime, MediaPipe, FastEmbed, llama.cpp, Ollama, NLLB-200}
-\cvskill{AI Concepts}{RAG Architectures, Agentic Workflows, Local Inference, Computer Vision}
-\cvskill{Security}{Digital Forensics, Network Security, Vulnerability Assessment, System Hardening, Deepfake Detection, Anti-Forensics Detection, Android Security}
-\cvskill{Security Tools}{Wireshark, Nmap, FTK Imager, Volatility, Nuclei, GNS3, libewf}
-\cvskill{Cloud \& Web}{FastAPI, React, WebSockets, AWS (Lambda, EventBridge, SAM), Boto3}
+\cvskill{Languages}{Python, Go, Rust, Kotlin, C, C++, TypeScript, JavaScript, Bash, SQL}
+\cvskill{AI \& Machine Learning}{PyTorch, ONNX Runtime, MediaPipe, FastEmbed, Model2Vec, llama.cpp, Ollama, NLLB-200}
+\cvskill{AI Concepts}{RAG Architectures, Agentic Workflows, Local Inference, Prompt Injection Defense, Computer Vision}
+\cvskill{Security}{Digital Forensics, AI Agent Security, Zero-Trust Architecture, Information Flow Control (IFC), Data Loss Prevention (DLP), Network Security, Vulnerability Assessment, System Hardening, Linux Sandboxing, Deepfake Detection, Anti-Forensics Detection, Android Security}
+\cvskill{Security Tools}{Wireshark, Nmap, FTK Imager, Volatility, Nuclei, GNS3, libewf, Bubblewrap, seccomp-bpf, Landlock}
+\cvskill{Cloud \& Web}{FastAPI, React, WebSockets, OAuth 2.1, mTLS, AWS (Lambda, EventBridge, SAM), Boto3}
 \cvskill{Mobile}{Android SDK, Jetpack Compose, ADB}
-\cvskill{Systems \& Tooling}{Linux (Fedora, Debian, Kali), Ratatui, Tokio, SQLite (FTS5), uv, Docker, Git}
+\cvskill{Systems \& Tooling}{Linux (Fedora, Debian, Kali), Ratatui, Tokio, SQLite (FTS5), uv, Docker, Git, systemd}
 
 %------------------------------------------------------------------------
 \section{Certifications}
